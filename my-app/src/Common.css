@@ -1,0 +1,268 @@
+/* Books List Styles */
+.app-container {
+  max-width: auto;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-title {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 2.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.search-input {
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.my-library-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  grid-column: 1 / -1;
+}
+
+.my-library-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+.books-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.book-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  transition: all 0.2s ease;
+}
+
+.book-row:last-child {
+  border-bottom: none;
+}
+
+.book-row:hover {
+  background-color: #f8fafc;
+}
+
+.book-title {
+  flex: 2;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.book-author, .book-count {
+  flex: 1;
+  color: #555;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.availability {
+  flex: 1;
+  text-align: right;
+  font-weight: bold;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.available {
+  background-color: rgba(46, 204, 113, 0.1);
+  color: #2ecc71;
+}
+
+.rented {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .book-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .book-title, .book-author, .book-count, .availability {
+    width: 100%;
+    text-align: left;
+  }
+  
+  .availability {
+    margin-left: 0;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Remove Books Specific Styles */
+.remove-options {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.remove-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.remove-options input[type="radio"] {
+  accent-color: #3498db;
+}
+
+.danger-btn {
+  background-color: #e74c3c;
+}
+
+.danger-btn:hover {
+  background-color: #c0392b;
+}
+
+.secondary-btn {
+  background-color: #95a5a6;
+}
+
+.secondary-btn:hover {
+  background-color: #7f8c8d;
+}
+
+.removal-confirmation {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.removal-confirmation h3 {
+  color: #27ae60;
+  margin-bottom: 1rem;
+}
+
+.removed-book {
+  opacity: 0.7;
+  background-color: #fef2f2;
+}
+
+.removed {
+  color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.1);
+}
+
+.book-id {
+  flex: 1;
+  color: #7f8c8d;
+  text-align: center;
+  font-size: 0.9rem;
+}
+/* Books Component Specific Additions */
+.books-table-container {
+  margin: 2rem 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header {
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: 1px solid #eee;
+}
+
+.book-row td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.book-row:last-child td {
+  border-bottom: none;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 2rem;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .books-table-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  .table-header, .book-row td {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .books-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
